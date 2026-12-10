@@ -1,0 +1,14 @@
+{{template "layout" .}}
+{{define "title"}}Account (Go){{end}}
+{{define "content"}}
+<h1>Account <span class="badge go">Served by Laravel for Go</span></h1>
+<div class="card">
+    <dl>
+        <dt>Name</dt><dd>{{.User.Name}}</dd>
+        <dt>Email</dt><dd>{{.User.Email}}</dd>
+        <dt>User ID</dt><dd>{{.User.ID}}</dd>
+        <dt>Session ID</dt><dd><code>{{.SessionID}}…</code></dd>
+    </dl>
+</div>
+<p class="muted">Resolved by go.laravel.com's auth.Session from Laravel PHP's login; PHP was not invoked.</p>
+{{end}}

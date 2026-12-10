@@ -1,0 +1,24 @@
+{{template "layout" .}}
+{{define "title"}}Guestbook (Go){{end}}
+{{define "content"}}
+<h1>Guestbook <span class="badge go">Served by Laravel for Go</span></h1>
+<div class="card">
+    <dl>
+        <dt>Runtime</dt><dd>go.laravel.com handler; PHP was not invoked.</dd>
+        <dt>Session views</dt><dd>{{with .Views}}{{.}}{{else}}none yet{{end}} (Laravel PHP's session, read by Go)</dd>
+        <dt>Guestbook views</dt><dd>{{.TotalViews}} (PHP and Go pages, counted in Laravel PHP's cache)</dd>
+        <dt>PHP heartbeat</dt><dd>{{with .Heartbeat}}{{.}}{{else}}not yet{{end}} (written to the cache by a closure in Laravel PHP's schedule)</dd>
+        <dt>Logged in as</dt><dd>{{with user}}{{.Email}}{{else}}guest{{end}}</dd>
+        <dt>Signed as</dt><dd>{{with .Name}}{{.}}{{else}}nobody yet{{end}}</dd>
+    </dl>
+</div>
+<p class="muted">The form on <a href="/guestbook">the PHP page</a> posts to <code>POST /guestbook</code>, which Laravel for Go now handles.</p>
+<h2>Latest entries</h2>
+<ul class="entries">
+    {{range .Entries}}
+    <li><strong>{{.Name}}</strong>: {{.Message}} <small>{{.CreatedAt.Format "Jan 2 15:04 UTC"}}</small></li>
+    {{else}}
+    <li class="muted">No entries yet.</li>
+    {{end}}
+</ul>
+{{end}}

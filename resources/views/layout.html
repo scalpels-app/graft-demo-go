@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{block "title" .}}Laravel for Go{{end}}</title>
+    <link rel="stylesheet" href="/css/strangler.css">
+</head>
+<body>
+    <nav>
+        <a href="/guestbook">Guestbook (PHP)</a><a href="/go/guestbook">Guestbook (Go)</a><a href="/account">Account (PHP)</a><a href="/go/account">Account (Go)</a>
+        {{with user}}
+        <form method="POST" action="/logout" style="display:inline">{{csrfField}}<button type="submit" class="link">Log out {{.Name}}</button></form>
+        {{else}}
+        <a href="/login">Log in</a>
+        {{end}}
+    </nav>
+    {{block "content" .}}{{end}}
+</body>
+</html>
