@@ -5,7 +5,7 @@ go 1.27.0
 ignore ./node_modules
 
 require (
-	github.com/scalpels-app/graft-go v0.0.0-20261210220055-4ab8886bd424
+	github.com/scalpels-app/graft-go v0.0.0-20261211100630-fbde0c2191c9
 	go.laravel.com v0.2.0
 )
 

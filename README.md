@@ -1,5 +1,7 @@
 # Graft demo: the Go app
 
+Live at [graft-go.scalpels.app](https://graft-go.scalpels.app), where it serves the Graft for Go user's guide.
+
 A [Laravel for Go](https://github.com/laravel/go-framework) app that serves a few routes, a job and a command of a separate Laravel PHP app, [graft-demo-php](https://github.com/scalpels-app/graft-demo-php), and hands it everything else, in one process. Visitors share one session and one login across both. Copy it to graft your own app: point `graft.lock` at your PHP repo and replace the handlers.
 
 Every response has an `X-Served-By` header: `go`, `php`, `php-octane` (an Octane route) or `php-static`.
